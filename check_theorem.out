@@ -1,0 +1,67 @@
+== identity against moment equations
+w=2 t=  0.5 r=0 domain wall  moments 0.0791570269 identity 0.0791570249 difference +2.0e-09
+w=2 t=  0.5 r=4 domain wall  moments 0.0000003395 identity 0.0000003395 difference -8.9e-13
+w=2 t=  0.5 r=0 1010         moments 0.0548878148 identity 0.0548878621 difference -4.7e-08
+w=2 t=  0.5 r=4 1010         moments 0.0548878208 identity 0.0548878621 difference -4.1e-08
+w=2 t=  0.5 r=0 mixed steps  moments 0.0000055731 identity 0.0000055731 difference +9.2e-12
+w=2 t=  0.5 r=4 mixed steps  moments 0.0096967372 identity 0.0096967369 difference +2.5e-10
+w=2 t=  0.5 r=0 random 0/1   moments 0.0108559118 identity 0.0108559271 difference -1.5e-08
+w=2 t=  0.5 r=4 random 0/1   moments 0.0089863237 identity 0.0089863388 difference -1.5e-08
+w=2 t=  3.0 r=0 domain wall  moments 0.1073322301 identity 0.1073322301 difference +2.5e-12
+w=2 t=  3.0 r=4 domain wall  moments 0.0059722062 identity 0.0059722062 difference -4.2e-13
+w=2 t=  3.0 r=0 1010         moments 0.0877700495 identity 0.0877700495 difference -1.5e-11
+w=2 t=  3.0 r=4 1010         moments 0.0877700495 identity 0.0877700495 difference -1.4e-11
+w=2 t=  3.0 r=0 mixed steps  moments 0.0071394691 identity 0.0071394691 difference +1.9e-12
+w=2 t=  3.0 r=4 mixed steps  moments 0.0132540127 identity 0.0132540127 difference +4.2e-13
+w=2 t=  3.0 r=0 random 0/1   moments 0.0938571957 identity 0.0938571955 difference +1.1e-10
+w=2 t=  3.0 r=4 random 0/1   moments 0.0368828639 identity 0.0368828639 difference +3.6e-11
+w=2 t= 12.0 r=0 domain wall  moments 0.1239380911 identity 0.1239380911 difference +5.0e-12
+w=2 t= 12.0 r=4 domain wall  moments 0.0628837529 identity 0.0628837529 difference +3.4e-13
+w=2 t= 12.0 r=0 1010         moments 0.1044173173 identity 0.1044173173 difference +4.8e-12
+w=2 t= 12.0 r=4 1010         moments 0.1044173173 identity 0.1044173173 difference +4.4e-12
+w=2 t= 12.0 r=0 mixed steps  moments 0.0419384433 identity 0.0419384433 difference +4.4e-13
+w=2 t= 12.0 r=4 mixed steps  moments 0.0252861262 identity 0.0252861262 difference +6.8e-13
+w=2 t= 12.0 r=0 random 0/1   moments 0.1049848352 identity 0.1049848352 difference +2.3e-12
+w=2 t= 12.0 r=4 random 0/1   moments 0.0975863716 identity 0.0975863716 difference +2.2e-12
+w=1 t=  0.5 r=0 domain wall  moments 0.0474647352 identity 0.0474647333 difference +1.9e-09
+w=1 t=  0.5 r=4 domain wall  moments 0.0000000858 identity 0.0000000858 difference -4.6e-13
+w=1 t=  0.5 r=0 1010         moments 0.0319298436 identity 0.0319298904 difference -4.7e-08
+w=1 t=  0.5 r=4 1010         moments 0.0319298496 identity 0.0319298904 difference -4.1e-08
+w=1 t=  0.5 r=0 mixed steps  moments 0.0000018078 identity 0.0000018078 difference +7.7e-12
+w=1 t=  0.5 r=4 mixed steps  moments 0.0058144308 identity 0.0058144306 difference +2.3e-10
+w=1 t=  0.5 r=0 random 0/1   moments 0.0053470961 identity 0.0053471113 difference -1.5e-08
+w=1 t=  0.5 r=4 random 0/1   moments 0.0043831187 identity 0.0043831338 difference -1.5e-08
+w=1 t=  3.0 r=0 domain wall  moments 0.0631033090 identity 0.0631033090 difference +1.2e-12
+w=1 t=  3.0 r=4 domain wall  moments 0.0028185767 identity 0.0028185767 difference -2.4e-13
+w=1 t=  3.0 r=0 1010         moments 0.0489137266 identity 0.0489137266 difference -1.6e-11
+w=1 t=  3.0 r=4 1010         moments 0.0489137266 identity 0.0489137266 difference -1.4e-11
+w=1 t=  3.0 r=0 mixed steps  moments 0.0036882567 identity 0.0036882567 difference +1.8e-12
+w=1 t=  3.0 r=4 mixed steps  moments 0.0077855821 identity 0.0077855821 difference +2.6e-13
+w=1 t=  3.0 r=0 random 0/1   moments 0.0531964423 identity 0.0531964422 difference +1.1e-10
+w=1 t=  3.0 r=4 random 0/1   moments 0.0192051788 identity 0.0192051788 difference +3.6e-11
+w=1 t= 12.0 r=0 domain wall  moments 0.0685572210 identity 0.0685572210 difference +2.9e-12
+w=1 t= 12.0 r=4 domain wall  moments 0.0336494129 identity 0.0336494129 difference +1.9e-13
+w=1 t= 12.0 r=0 1010         moments 0.0554237887 identity 0.0554237887 difference +4.0e-12
+w=1 t= 12.0 r=4 1010         moments 0.0554237887 identity 0.0554237887 difference +3.7e-12
+w=1 t= 12.0 r=0 mixed steps  moments 0.0228574216 identity 0.0228574216 difference +2.5e-13
+w=1 t= 12.0 r=4 mixed steps  moments 0.0137095083 identity 0.0137095083 difference +3.9e-13
+w=1 t= 12.0 r=0 random 0/1   moments 0.0559472077 identity 0.0559472077 difference +1.8e-12
+w=1 t= 12.0 r=4 random 0/1   moments 0.0518899706 identity 0.0518899706 difference +1.6e-12
+== l1 distance between J_t and (w/2) h_t
+w=2 t=    1.0 l1 0.423815 l1*sqrt(t) 0.4238 mass 0.576185 asymptote 0.401587 min J -2.91e-14
+w=2 t=    4.0 l1 0.262091 l1*sqrt(t) 0.5242 mass 0.737909 asymptote 0.700793 min J -5.74e-14
+w=2 t=   16.0 l1 0.143749 l1*sqrt(t) 0.5750 mass 0.856358 asymptote 0.850397 min J -7.42e-14
+w=2 t=   64.0 l1 0.074942 l1*sqrt(t) 0.5995 mass 0.926011 asymptote 0.925198 min J -8.48e-14
+w=2 t=  256.0 l1 0.038344 l1*sqrt(t) 0.6135 mass 0.962703 asymptote 0.962599 min J -1.39e-13
+w=2 t= 1024.0 l1 0.019418 l1*sqrt(t) 0.6214 mass 0.981313 asymptote 0.981300 min J -1.68e-13
+w=1 t=    1.0 l1 0.166516 l1*sqrt(t) 0.1665 mass 0.333484 asymptote 0.300529 min J -1.52e-14
+w=1 t=    4.0 l1 0.093914 l1*sqrt(t) 0.1878 mass 0.406086 asymptote 0.400264 min J -2.91e-14
+w=1 t=   16.0 l1 0.049037 l1*sqrt(t) 0.1961 mass 0.450963 asymptote 0.450132 min J -3.63e-14
+w=1 t=   64.0 l1 0.024826 l1*sqrt(t) 0.1986 mass 0.475174 asymptote 0.475066 min J -3.19e-14
+w=1 t=  256.0 l1 0.012453 l1*sqrt(t) 0.1993 mass 0.487547 asymptote 0.487533 min J -5.54e-14
+w=1 t= 1024.0 l1 0.006232 l1*sqrt(t) 0.1994 mass 0.493768 asymptote 0.493767 min J -6.28e-14
+== noise realisations (2000 runs, time step 0.02) against the identity
+w=2 domain wall  t=6 sampled variance 0.11446 +- 0.00372 identity 0.11531
+w=2 1010         t=6 sampled variance 0.09601 +- 0.00296 identity 0.09700
+w=1 domain wall  t=6 sampled variance 0.06536 +- 0.00205 identity 0.06561
+w=1 1010         t=6 sampled variance 0.05225 +- 0.00163 identity 0.05264

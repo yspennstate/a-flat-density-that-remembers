@@ -1,0 +1,752 @@
+{
+  "labels": {
+    "app:cor": [
+      "C",
+      "25",
+      "appendix.C"
+    ],
+    "app:gauss": [
+      "D",
+      "25",
+      "appendix.D"
+    ],
+    "app:kernel": [
+      "A",
+      "22",
+      "appendix.A"
+    ],
+    "app:limit": [
+      "B",
+      "24",
+      "appendix.B"
+    ],
+    "nt:D": [
+      "B",
+      "24",
+      "section*.60"
+    ],
+    "nt:Db": [
+      "D",
+      "26",
+      "section*.66"
+    ],
+    "nt:Dg": [
+      "A",
+      "23",
+      "section*.59"
+    ],
+    "nt:I": [
+      "C",
+      "25",
+      "section*.61"
+    ],
+    "nt:J": [
+      "3",
+      "4",
+      "section*.13"
+    ],
+    "nt:K": [
+      "D",
+      "25",
+      "section*.63"
+    ],
+    "nt:Lambda": [
+      "A",
+      "23",
+      "section*.55"
+    ],
+    "nt:M": [
+      "2",
+      "3",
+      "section*.6"
+    ],
+    "nt:O": [
+      "2",
+      "3",
+      "section*.5"
+    ],
+    "nt:Phi": [
+      "A",
+      "23",
+      "section*.56"
+    ],
+    "nt:Ptau": [
+      "D",
+      "27",
+      "section*.69"
+    ],
+    "nt:Vbar": [
+      "D",
+      "27",
+      "section*.71"
+    ],
+    "nt:W": [
+      "A",
+      "22",
+      "section*.53"
+    ],
+    "nt:Y": [
+      "A",
+      "23",
+      "section*.57"
+    ],
+    "nt:Yg": [
+      "9",
+      "5",
+      "section*.17"
+    ],
+    "nt:Ytau": [
+      "3",
+      "4",
+      "section*.9"
+    ],
+    "nt:alpha": [
+      "D",
+      "26",
+      "section*.65"
+    ],
+    "nt:chain": [
+      "3",
+      "4",
+      "section*.11"
+    ],
+    "nt:chi": [
+      "D",
+      "26",
+      "section*.67"
+    ],
+    "nt:g": [
+      "10",
+      "5",
+      "section*.18"
+    ],
+    "nt:gen": [
+      "2",
+      "3",
+      "section*.3"
+    ],
+    "nt:graph": [
+      "3",
+      "4",
+      "section*.8"
+    ],
+    "nt:h": [
+      "3",
+      "5",
+      "section*.15"
+    ],
+    "nt:kappa": [
+      "A",
+      "22",
+      "section*.54"
+    ],
+    "nt:m": [
+      "8",
+      "5",
+      "section*.16"
+    ],
+    "nt:omega": [
+      "2",
+      "3",
+      "section*.7"
+    ],
+    "nt:q": [
+      "3",
+      "4",
+      "section*.12"
+    ],
+    "nt:rho0": [
+      "2",
+      "3",
+      "section*.4"
+    ],
+    "nt:yg": [
+      "A",
+      "23",
+      "section*.58"
+    ],
+    "nt:z": [
+      "3",
+      "4",
+      "section*.14"
+    ],
+    "sec:fermions": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:general": [
+      "2",
+      "3",
+      "section.2"
+    ]
+  },
+  "pdf": "00acdd1f020f3f296aa4629315a241343aa5e2e3dc41dd264a7b80d1a8eea567",
+  "review": {
+    "items": {
+      "64:\\eta@app:limit": {
+        "reason": "Auxiliary contour parameter chosen small inside one proof.",
+        "row": 0
+      },
+      "64:\\sigma@app:gauss": {
+        "reason": "Stopping time used only inside one proof.",
+        "row": 0
+      },
+      "70:A_{ii}": {
+        "reason": "Second moment or observable carried by the same noise.",
+        "row": 27
+      },
+      "70:C": {
+        "reason": "Positive constant that may change between lines.",
+        "row": 0
+      },
+      "70:J": {
+        "reason": "The kernel J, also at the remaining time.",
+        "row": 11
+      },
+      "70:J_{t-s}": {
+        "reason": "The kernel J, also at the remaining time.",
+        "row": 11
+      },
+      "70:K": {
+        "reason": "Transform of the coherence kernel K.",
+        "row": 26
+      },
+      "70:L": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:L^2": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:M_0": {
+        "reason": "The martingale of Y, evaluated at these times.",
+        "row": 27
+      },
+      "70:M_\\sigma": {
+        "reason": "The martingale evaluated at that local stopping time.",
+        "row": 0
+      },
+      "70:P": {
+        "reason": "Entry of the mean square or minor arrays.",
+        "row": 17
+      },
+      "70:P^\\circ_{a,a+1}": {
+        "reason": "Entry of kappa or of the particular solution.",
+        "row": 18
+      },
+      "70:P_{ab}": {
+        "reason": "Entry of the mean square or minor arrays.",
+        "row": 17
+      },
+      "70:R": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:S": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:S^2": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:T_0": {
+        "reason": "Cut position, or the count beyond that position.",
+        "row": 9
+      },
+      "70:T_{r_i}": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:V": {
+        "reason": "Differential in the stochastic equation, listed with drift.",
+        "row": 2
+      },
+      "70:W": {
+        "reason": "Entry of the mean square or minor arrays.",
+        "row": 17
+      },
+      "70:W_{aa}": {
+        "reason": "Entry of the mean square or minor arrays.",
+        "row": 17
+      },
+      "70:W_{ab}": {
+        "reason": "Entry of the mean square or minor arrays.",
+        "row": 17
+      },
+      "70:W_{bb}": {
+        "reason": "Entry of the mean square or minor arrays.",
+        "row": 17
+      },
+      "70:X_{a,a+1}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{aa}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{aa}^2": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{ab}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{b,b+1}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{bb}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{bk}^2": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{ii}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{ik}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{kk}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{mm}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{mn}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:X_{nn}": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:Y_{ab}": {
+        "reason": "Entry of the evolved weight matrix Y.",
+        "row": 8
+      },
+      "70:\\Phi_a": {
+        "reason": "Phi at a site, or the lattice Laplacian.",
+        "row": 20
+      },
+      "70:\\Phi_r": {
+        "reason": "Phi at a site, or the lattice Laplacian.",
+        "row": 20
+      },
+      "70:\\Phi_{a+1}": {
+        "reason": "Phi at a site, or the lattice Laplacian.",
+        "row": 20
+      },
+      "70:\\Z": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\Z^d": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\alpha_{ik}": {
+        "reason": "Second moment or observable carried by the same noise.",
+        "row": 27
+      },
+      "70:\\barO_{t-s}": {
+        "reason": "The same carried observable at the remaining time.",
+        "row": 4
+      },
+      "70:\\barZ_e": {
+        "reason": "Edge, end site or edge noise of the graph.",
+        "row": 7
+      },
+      "70:\\beta": {
+        "reason": "Differential in the stochastic equation, listed with drift.",
+        "row": 2
+      },
+      "70:\\chi": {
+        "reason": "Neighbouring entry of chi, epsilon or the identity.",
+        "row": 28
+      },
+      "70:\\chi_{b+1}": {
+        "reason": "Neighbouring entry of chi, epsilon or the identity.",
+        "row": 28
+      },
+      "70:\\delta": {
+        "reason": "Neighbouring entry of chi, epsilon or the identity.",
+        "row": 28
+      },
+      "70:\\epsilon_{b+1,k}": {
+        "reason": "Neighbouring entry of chi, epsilon or the identity.",
+        "row": 28
+      },
+      "70:\\epsilon_{bk}": {
+        "reason": "Neighbouring entry of chi, epsilon or the identity.",
+        "row": 28
+      },
+      "70:\\eta^2": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:\\eta_0": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:\\hatD": {
+        "reason": "Transform of the difference D, listed row.",
+        "row": 24
+      },
+      "70:\\hatK": {
+        "reason": "Transform of the coherence kernel K.",
+        "row": 26
+      },
+      "70:\\hatZ_{a,a+g}": {
+        "reason": "Transforms at distance g, or their Fourier factor.",
+        "row": 22
+      },
+      "70:\\hatd_{a,a+1}": {
+        "reason": "Transform of d at distance one.",
+        "row": 23
+      },
+      "70:\\kappa_a": {
+        "reason": "Entry of kappa or of the particular solution.",
+        "row": 18
+      },
+      "70:\\kappa_{a+1}": {
+        "reason": "Entry of kappa or of the particular solution.",
+        "row": 18
+      },
+      "70:\\mathcalV_{t-s}": {
+        "reason": "Second moment or observable carried by the same noise.",
+        "row": 27
+      },
+      "70:\\mathrm{Im}": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\mathrm{Re}": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\mathrm{diag}": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\mathrm{erfc}": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\mathrm{h.c.}": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:\\rho": {
+        "reason": "Mean density at a site or its neighbour.",
+        "row": 9
+      },
+      "70:\\rho_b": {
+        "reason": "Mean density at a site or its neighbour.",
+        "row": 9
+      },
+      "70:\\rho_{a+1}": {
+        "reason": "Mean density at a site or its neighbour.",
+        "row": 9
+      },
+      "70:\\tau_1": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:\\tau_2": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:\\theta": {
+        "reason": "Variable of the characteristic function, local use.",
+        "row": 0
+      },
+      "70:\\theta^2": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:\\varphi_a": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:\\zeta^2": {
+        "reason": "Fourier variable, root or their powers in transforms.",
+        "row": 12
+      },
+      "70:\\zeta^3": {
+        "reason": "Fourier variable, root or their powers in transforms.",
+        "row": 12
+      },
+      "70:a_x": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:c^2": {
+        "reason": "Fourier variable, root or their powers in transforms.",
+        "row": 12
+      },
+      "70:d": {
+        "reason": "Differential in the stochastic equation, listed with drift.",
+        "row": 2
+      },
+      "70:e^{-(1-\\cosk)t}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{-\\sqrtt/C}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{-\\sqrtx/C}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{-\\theta^2v/2}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{-ik/2}": {
+        "reason": "Transforms at distance g, or their Fourier factor.",
+        "row": 22
+      },
+      "70:e^{-k^2x/C}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{-r^2/2t}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{i\\varphi}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:e^{zt}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:f^2": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:f_a": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:f_a^2": {
+        "reason": "Entry or power of the correlation matrix and profile.",
+        "row": 7
+      },
+      "70:h": {
+        "reason": "The half-rate walk kernel at another time.",
+        "row": 13
+      },
+      "70:h_\\tau": {
+        "reason": "The half-rate walk kernel at another time.",
+        "row": 13
+      },
+      "70:h_{t-s}": {
+        "reason": "The half-rate walk kernel at another time.",
+        "row": 13
+      },
+      "70:i": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:i^x": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "Fourier variable, root or their powers in transforms.",
+        "row": 12
+      },
+      "70:k_0": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:m^2": {
+        "reason": "Square of the limit average m.",
+        "row": 14
+      },
+      "70:o": {
+        "reason": "Standard notation, used in its usual meaning.",
+        "row": 0
+      },
+      "70:p": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p'_{t-s}": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p_\\tau": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p_x": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p_{\\tau/2}": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p_{t-s}": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p_{t_1-s}": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:p_{t_2-s}": {
+        "reason": "The walk kernel or its difference at another time.",
+        "row": 9
+      },
+      "70:q": {
+        "reason": "Squared gradient q at a site, listed row.",
+        "row": 10
+      },
+      "70:q_{a-1}": {
+        "reason": "Squared gradient q at a site, listed row.",
+        "row": 10
+      },
+      "70:r_1": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:r_2": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:r_j": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:s_0": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:t^2": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:t^{-1/2}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:t^{-3/2}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:t_1": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:t_2": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:t_j": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:target-row-16@nt:g": {
+        "reason": "The theorem at this anchor defines places, times and field.",
+        "row": 16
+      },
+      "70:target-row-18@nt:kappa": {
+        "reason": "The lemma at this anchor sets kappa and W circle.",
+        "row": 18
+      },
+      "70:target-row-21@nt:Y": {
+        "reason": "The lemma at this anchor sets the hat notation.",
+        "row": 21
+      },
+      "70:target-row-27@nt:alpha": {
+        "reason": "The paragraph at this anchor introduces these carried quantities.",
+        "row": 27
+      },
+      "70:target-row-28@nt:chi": {
+        "reason": "The sentence at this anchor puts chi and epsilon.",
+        "row": 28
+      },
+      "70:target-row-2@nt:gen": {
+        "reason": "Standard operators; the general variance formula first uses them here.",
+        "row": 2
+      },
+      "70:target-row-7@nt:graph": {
+        "reason": "Weights, sites and noises are fixed in this same passage.",
+        "row": 7
+      },
+      "70:target-row-9@nt:chain": {
+        "reason": "This passage writes the mean density and kernel on the line.",
+        "row": 9
+      },
+      "70:u_{b+1,k}": {
+        "reason": "Second moment or observable carried by the same noise.",
+        "row": 27
+      },
+      "70:u_{bk}": {
+        "reason": "Second moment or observable carried by the same noise.",
+        "row": 27
+      },
+      "70:u_{ik}": {
+        "reason": "Second moment or observable carried by the same noise.",
+        "row": 27
+      },
+      "70:v_0": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:x^{-1/2}": {
+        "reason": "Exponential or power inside one formula, not notation.",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:x_2": {
+        "reason": "Scaled place, time or height from the field theorem.",
+        "row": 16
+      },
+      "70:y": {
+        "reason": "Local constant or index fixed inside one proof.",
+        "row": 0
+      },
+      "70:y_0": {
+        "reason": "Transforms at distance g, or their Fourier factor.",
+        "row": 22
+      },
+      "70:y_1": {
+        "reason": "Transforms at distance g, or their Fourier factor.",
+        "row": 22
+      }
+    },
+    "source": "cb80082680899fdde5d5a30ea7370298435c8ecd0f4431dbb751298d90ac2c29"
+  },
+  "source": "cb80082680899fdde5d5a30ea7370298435c8ecd0f4431dbb751298d90ac2c29",
+  "version": "1.0"
+}

@@ -1,0 +1,17 @@
+general noisy quantum system, dimension 4, three noises, with a drift Hamiltonian
+  case 0: left 0.016180716686  right 0.016180716686  difference 9.1e-16
+  case 1: left 0.025629410578  right 0.025629410578  difference 8.1e-16
+  case 2: left 0.025391964795  right 0.025391964795  difference 1.9e-16
+bound from the average state alone: variance / bound (must be at most 1)
+  case 0: 0.0560
+  case 1: 0.0656
+  case 2: 0.0576
+  case 3: 0.0885
+free fermions on a weighted graph of 5 sites with a cycle and a pendant edge
+  w=2: variance 0.006343324041  general form 0.006343324041  edge form 0.006343324041
+  w=1: variance 0.004209933250  general form 0.004209933250  edge form 0.004209933250
+chain: J_t(x) from its transform against 2w E|X_{x,x+1}|^2 of a domain wall
+  w=2 t=1: largest difference 3.1e-07, smallest J 2.250e-04
+  w=2 t=4: largest difference 1.1e-09, smallest J 1.927e-02
+  w=1 t=1: largest difference 3.3e-07, smallest J 6.505e-05
+  w=1 t=4: largest difference 7.8e-10, smallest J 9.196e-03

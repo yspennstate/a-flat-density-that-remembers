@@ -1,0 +1,920 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor}
+\usepackage[section]{placeins}
+\usepackage[font=small,margin=1em]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{longtable,array}
+\hypersetup{pdftitle={A flat density that remembers},pdfauthor={Yitzchak Shmalo}}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Var}{\mathrm{Var}\,}
+\newcommand{\tr}{\mathrm{tr}\,}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbf P}
+
+\title{\LARGE\bfseries A flat density that remembers:\\ exact fluctuations from one noise record to another}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+
+\pagestyle{plain}
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A quantum system is driven by white noise. For one record of the noise the expectation of an observable is a number,
+and it changes from record to record. We give an exact formula for its variance, with a proof of a few lines: pair the
+averaged state with the observable carried back through the noise, coupling by coupling. For free fermions with noisy
+hopping on any graph this becomes the squared gradient of the average density, weighted by coherences. On the chain
+the weight is one kernel, the mean square coherence of a domain wall. It is explicit, and it approaches the heat
+kernel. So if every other site is filled at the start, the average density is flat after a time of order one, yet with
+real noise the variance of the number of particles beyond a point tends to $1/8$ and stays there. For every starting
+profile of occupations the fluctuations are Gaussian in the limit.
+\end{abstract}
+
+\section{Introduction}\label{sec:auto1}
+Noise that conserves a charge makes the charge diffuse. The average over the noise then obeys a heat equation and
+forgets fine detail quickly. A single record of the noise need not. Fix one record and repeat an experiment many times
+with it; the average of an observable over these shots is a number $T$ that still depends on the record. How much does
+it vary from one record to another?
+
+The answer is exact and short. Let $B_\alpha$ be independent Brownian motions and let a system evolve with the
+Hamiltonian increment $H_0\,dt+\sum_\alpha V_\alpha\,dB_\alpha$. Then (\cref{thm:general})
+\[
+ \Var T(t)=\sum_\alpha\int_0^t\E\,\Bigl(\tr\bigl(i[V_\alpha,O_{t,s}]\,\bar\rho_s\bigr)\Bigr)^2ds ,
+\]
+where $\bar\rho_s$ is the state averaged over the noise at time $s$ and $O_{t,s}$ is the observable carried from time
+$t$ back to time $s$ by the noise in between. The proof reads the noise record backwards.
+
+The symbols are collected in the table at the end. The simplest case shows what this is good for. Take free fermions on a line whose hopping amplitudes are white noise
+(\cref{fig:f01}), the quantum symmetric simple exclusion process when the noise is complex~\cite{BJ,BJc}, and let $T$
+be the mean number of particles to the right of a point $r$. The formula becomes (\cref{thm:chain})
+\[
+ \Var T(t)=\int_0^t\sum_aJ_{t-s}(a-r)\,\bigl(\rho_a(s)-\rho_{a+1}(s)\bigr)^2\,ds ,
+\]
+where $\rho_a(s)$, the average density, solves the discrete heat equation, and $J\ge0$ is one kernel, the same for
+every starting profile~$f$ (at time zero the
+correlation matrix is diagonal with entries $f_a\in[0,1]$). It has an explicit transform and is close to the heat kernel (\cref{thm:limit}). So the
+variance collects the squared gradient of the average density over its whole past. A sharp pattern of filled and empty
+sites leaves its share in the first instants, and the variance keeps it long after the average density is flat.
+We prove that from every starting profile the fluctuations become Gaussian (\cref{thm:gauss}), and that for periodic
+starts their whole field over place and time has an explicit limit (\cref{thm:field}): at one point, the fluctuations
+at times $t_1\le t_2$ have correlation $\frac2\pi\arcsin\sqrt{2t_1/(t_1+t_2)}$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.92\linewidth]{figs/f01.pdf}
+\caption{The setting. A chain starts with some sites filled. Every bond carries a hopping amplitude that is white
+noise. $T$ is the quantum mean of the number of particles to the right of a cut, for one record of the noise.}
+\label{fig:f01}
+\end{figure}
+
+\paragraph{Earlier work.} Bernard, Essler, Hruza and Medenjak~\cite{BEHM} derived continuum equations for the second
+moments of the correlation matrix of this chain from smooth, uncorrelated starts: fluctuations of the coherences are
+sourced by the gradient of the density, and density correlations are sourced by the coherences (their Section 6.3).
+For smooth profiles their equations contain the long wavelength form of the formula for the chain. A continuum limit
+does not reach sharp starts, where the variance is made of jumps between neighbouring sites. Bernard and Jin~\cite{BJ}
+computed the stationary fluctuations of the chain with reservoirs. McCulloch~\cite{McC} showed that the counting
+statistics of one record agree at leading order with those of the classical exclusion process; the quantity here is
+the next thing, the difference between records. Albert, Bernard, Jin,
+Scopa and Wei~\cite{ABJ} show for the chain with reservoirs that the large deviations of the current in each record
+are classical at leading order, and give the first quantum corrections. Costa, Ribeiro and De Luca~\cite{CRD} study large deviations for one
+record in the presence of reservoirs. Conditioning on the increments of a random environment one at a time is a
+standard device; for walks in a random environment in space and time it shows that quenched means fluctuate on the
+scale $t^{1/4}$~\cite{BRS}. For the domain wall, \cite{Sh} finds the variance in the long time limit and proves that the fluctuations are
+Gaussian; the argument uses that start's explicit density. Here the variance is exact at all times and for all starts,
+and the same bound on the quadratic variation, $\Var\langle M\rangle_t\le C\ln^4t/\sqrt t$, gives the Gaussian law
+from every starting profile, because the coherences then obey $\E|X_{ik}(s)|^2\le C\ln s/\sqrt s$.
+Variances of Heisenberg operators under white noise have been proposed as a probe of
+scrambling~\cite{SOV}.
+
+\section{A formula for any noisy quantum system}\label{sec:general}
+\leavevmode\phantomsection\label{nt:gen}Let the space be finite dimensional, $H_0$ and $V_1,\dots,V_m$ Hermitian, and $U_{t,s}$ the unitary from time
+$s$ to time $t$, with $U_{t+dt,s}=\exp\bigl(-iH_0dt-i\sum_\alpha V_\alpha dB_\alpha\bigr)U_{t,s}$ in the sense of It\^o.
+\phantomsection\label{nt:rho0}Let $\rho_0$ be any matrix, $\rho_s=U_{s,0}\rho_0U_{s,0}^\dagger$, $\bar\rho_s=\E\rho_s$, which solves a Lindblad
+equation, and let $O$ be Hermitian. \leavevmode\phantomsection\label{nt:O}Put
+\[
+ T(t)=\tr(O\rho_t),\qquad O_{t,s}=U_{t,s}^\dagger\,O\,U_{t,s},\qquad\bar O_\tau=\E\,O_{\tau,0} .
+\]
+
+\begin{theorem}\label{thm:general}
+For every Hermitian $\rho_0$ and every $t\ge0$,
+\begin{align}
+ \Var T(t)&=\sum_\alpha\int_0^t\E\,\Bigl(\tr\bigl(i[V_\alpha,O_{t,s}]\,\bar\rho_s\bigr)\Bigr)^2ds\label{eq:back}\\
+ &=\sum_\alpha\int_0^t\E\,\Bigl(\tr\bigl(i[V_\alpha,\bar O_{t-s}]\,\rho_s\bigr)\Bigr)^2ds .\label{eq:forward}
+\end{align}
+\end{theorem}
+
+These are the Clark--Ocone representation of $T(t)$ as a functional of the Brownian motions~\cite{Cl,Oc}, taken
+backwards and forwards in time. What makes it useful here is that the conditional derivative is explicit.
+
+In \eqref{eq:back} the state is averaged and the observable is random; in \eqref{eq:forward} it is the other way
+round. Both say that the variance is created, instant by instant, where the noise couplings fail to commute with what
+is averaged.
+
+\begin{proof}
+\phantomsection\label{nt:M}For \eqref{eq:back} let $M(s)$ be the mean of $T(t)$ given the increments of the noise after time $s$. Since
+$T(t)=\tr(O_{t,s}\rho_s)$, where $\rho_s$ depends only on the earlier increments and $O_{t,s}$ only on the later ones,
+$M(s)=\tr(O_{t,s}\bar\rho_s)$. So $M(t)=\E T(t)$ and $M(0)=T(t)$, and as $s$ decreases $M$ is a martingale for the
+increments after $s$. When $s$ moves to $s-ds$, $O_{t,s}$ becomes $e^{idH}O_{t,s}e^{-idH}$, where $dH$ is the
+Hamiltonian increment over $[s-ds,s]$. The part linear in $dB_\alpha$ of $M(s-ds)-M(s)$ is therefore
+$\tr(i[V_\alpha,O_{t,s}]\bar\rho_s)\,dB_\alpha$, and the drift cancels because $M$ is a martingale. The variance of a
+martingale is the mean of its quadratic variation. For \eqref{eq:forward} condition on the increments before $s$
+instead: $N(s)=\tr(\bar O_{t-s}\rho_s)$ is a martingale with $dN=\sum_\alpha\tr(i[V_\alpha,\bar O_{t-s}]\rho_s)\,dB_\alpha$.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+\phantomsection\label{nt:omega}Let $\omega(O)$ be the difference between the largest and the smallest eigenvalue of $O$, and $\|\cdot\|_1$ the trace
+norm. Then
+\[
+ \Var T(t)\le\frac{\omega(O)^2}4\sum_\alpha\int_0^t\bigl\|[V_\alpha,\bar\rho_s]\bigr\|_1^2\,ds .
+\]
+\end{corollary}
+\begin{proof}
+For every number $\beta$, $\tr(i[V_\alpha,O_{t,s}]\bar\rho_s)=\tr\bigl((O_{t,s}-\beta)\,i[\bar\rho_s,V_\alpha]\bigr)$,
+and $O_{t,s}-\beta$ has norm $\omega(O)/2$ when $\beta$ is the middle of the spectrum. Use \eqref{eq:back}.
+\end{proof}
+
+So the averaged evolution, which is often easy to solve, bounds the fluctuations of every observable, however
+complicated its own evolution is. Where the averaged state commutes with all the couplings, nothing fluctuates.
+
+\section{Noisy free fermions}\label{sec:fermions}
+\leavevmode\phantomsection\label{nt:graph}Take a finite graph, or $\Z$, with a rate $\kappa_e>0$ on each edge $e=\{a,b\}$. With \emph{real noise},
+$w=2$, each edge rotates the two amplitudes at its ends by the angle $\sqrt{\kappa_e}\,dB_e$. With
+\emph{complex noise}, $w=1$, the step on $e$ is $\exp\bigl(-i\sqrt{\kappa_e}(dZ_e\,|a\rangle\langle b|+d\bar Z_e\,
+|b\rangle\langle a|)\bigr)$ with $\E|dZ_e|^2=dt$. Let $0\le f_a\le1$, $0\le\varphi_a\le1$ and
+$X(t)=U_{t,0}\,\mathrm{diag}(f)\,U_{t,0}^\dagger$. For fermions that start in a Gaussian state with occupations $f$,
+$X$ is the correlation matrix, and $T(t)=\sum_a\varphi_aX_{aa}(t)$ is the quantum mean of $\sum_a\varphi_an_a$. Its
+average involves $\rho_a(s)=\E X_{aa}(s)$, which solves the heat equation
+$\dot\rho_a=\sum_{b\sim a}\kappa_{ab}(\rho_b-\rho_a)$ from $\rho(0)=f$.
+
+\begin{theorem}\label{thm:graph}
+\phantomsection\label{nt:Ytau}Let $Y(\tau)=U_{\tau,0}\,\mathrm{diag}(\varphi)\,U_{\tau,0}^\dagger$. On a finite graph,
+\[
+ \Var T(t)=2w\int_0^t\sum_{e=\{a,b\}}\kappa_e\;\E|Y_{ab}(t-s)|^2\;\bigl(\rho_a(s)-\rho_b(s)\bigr)^2\,ds .
+\]
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:back} with $\rho_0=\mathrm{diag}(f)$ and $O=\mathrm{diag}(\varphi)$, so that $\bar\rho_s$ is the
+diagonal matrix $\rho(s)$. The law of the noise is unchanged when the increments are taken in the opposite order with
+the opposite sign, so $O_{t,s}$ has the law of $Y(t-s)$. For real noise $V=i\sqrt{\kappa_e}\,(|a\rangle\langle b|-
+|b\rangle\langle a|)$ and $\tr(i[V,Y]\rho)=-2\sqrt{\kappa_e}\,(\rho_a-\rho_b)\,Y_{ab}$ with $Y$ real. For complex noise
+there are two couplings, $\sqrt{\kappa_e/2}\,(|a\rangle\langle b|+|b\rangle\langle a|)$ and
+$i\sqrt{\kappa_e/2}\,(|a\rangle\langle b|-|b\rangle\langle a|)$, and the two traces are
+$\pm\sqrt{2\kappa_e}\,(\rho_a-\rho_b)$ times the imaginary and the real part of $Y_{ab}$.
+\end{proof}
+
+\begin{corollary}\label{cor:bound}
+On every finite graph, $\displaystyle\Var T(t)\le\frac w4\sum_a\bigl(f_a^2-\rho_a(t)^2\bigr)$.
+\end{corollary}
+\begin{proof}
+$Y$ has its spectrum in $[0,1]$, so $|Y_{ab}|\le\frac12$; and
+$2\int_0^t\sum_e\kappa_e(\rho_a-\rho_b)^2\,ds=\sum_a(f_a^2-\rho_a(t)^2)$.
+\end{proof}
+
+\paragraph{The chain.} \leavevmode\phantomsection\label{nt:chain}Now the graph is $\Z$ with $\kappa=1$, and $T_r=\sum_{a>r}X_{aa}$. Here $\rho=p_s*f$, where
+$p_s$ is the law of the walk that jumps left and right at rate one each. \leavevmode\phantomsection\label{nt:q}Put
+$q_a(s)=\bigl(\rho_a(s)-\rho_{a+1}(s)\bigr)^2$. \leavevmode\phantomsection\label{nt:J}Let $J_t(x)=2w\,\E|X_{x,x+1}(t)|^2$ for the \emph{domain wall},
+the start $f_a=1$ for $a\le0$ and $f_a=0$ for $a>0$. \leavevmode\phantomsection\label{nt:z}For $\mathrm{Re}\,z>0$ and real $k$ let $c=\cos(k/2)$, let
+$\zeta$ be the root of $z+4=2c(\zeta+1/\zeta)$ with $|\zeta|<1$, and let
+\[
+ q_w(\zeta)=c+w\zeta-(2w+1)c\zeta^2+w\zeta^3 .
+\]
+
+\begin{theorem}\label{thm:chain}
+For all $0\le f\le1$ with finitely many nonzero entries, or the domain wall, and all $r$ and $t\ge0$,
+\[
+ \Var T_r(t)=\int_0^t\sum_aJ_{t-s}(a-r)\,q_a(s)\,ds .
+\]
+The kernel is nonnegative, and with $J_t(k)=\sum_xJ_t(x)e^{-ikx}$,
+\begin{equation}\label{eq:J}
+ \int_0^\infty e^{-zt}J_t(k)\,dt=\frac{w\,\zeta^2}{2\,(c-\zeta)\,q_w(\zeta)} .
+\end{equation}
+At $c=0$, where $\zeta=0$, the right side is read by continuity.
+\end{theorem}
+
+The first formula is \cref{thm:graph} with $\varphi$ the indicator of the sites beyond $r$: the matrix $Y$ is then a
+domain wall, moved to $r$ and with particles and holes exchanged, which does not change $|Y_{a,a+1}|$. A finite chain
+long enough gives the formula on $\Z$. So \emph{the universal kernel is the coherence of a domain wall}. The transform
+\eqref{eq:J} is computed in \cref{app:kernel}.
+
+\leavevmode\phantomsection\label{nt:h}Let $h_t$ be the law at time $t$ of the walk that jumps left and right at rate $1/2$ each, so that
+$h_t(k)=e^{-(1-\cos k)t}$.
+
+\begin{theorem}\label{thm:limit}
+There is a constant $C$ such that $\sum_x|J_t(x)-\tfrac w2h_t(x)|\le C(1+t)^{-1/2}$ for all $t$. Consequently, for all
+$f$, $r$ and $t$,
+\[
+ \Bigl|\Var T_r(t)-\frac w2\int_0^t\sum_ah_{t-s}(a-r)\,q_a(s)\,ds\Bigr|\le C\,\frac{\ln(2+t)}{\sqrt{1+t}} .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:wall}
+For the domain wall and $r=O(\sqrt t)$, $\Var T_r(t)=\dfrac{w}{4\pi}\,e^{-r^2/2t}+o(1)$.
+\end{corollary}
+
+\begin{corollary}\label{cor:pattern}
+\phantomsection\label{nt:m}Suppose the averages of $f_a$ and of $f_a^2$ over intervals of length $\ell$ tend to $m$ and $\mu_2$ as
+$\ell\to\infty$, uniformly in the position of the interval (finitely many particles are kept by cutting $f$ off far
+away, at a distance much larger than $t$). Then
+\[
+ \Var T_r(t)\ \to\ \frac w4\,(\mu_2-m^2) .
+\]
+In particular a start with sites filled or empty and filling $m$ gives $w\,m(1-m)/4$, and a start with $f\equiv m$
+gives $0$.
+\end{corollary}
+
+The variance does not only describe the size of the fluctuations. It describes their law.
+
+\begin{theorem}\label{thm:gauss}
+\leavevmode\phantomsection\label{nt:Yg}There is a constant $C$ with $\Var T_r(t)\le C$ for all $r$, $t$ and all $0\le f\le1$ with finitely many nonzero
+entries. Fix real numbers
+$\lambda_1,\dots,\lambda_m$, and for places $r_i$ and times $t_i$ let $Y=\sum_i\lambda_iT_{r_i}(t_i)$ and $v=\Var Y$.
+Then for every $\theta$
+\[
+ \sup\bigl|\E\,e^{i\theta(Y-\E Y)}-e^{-\theta^2v/2}\bigr|\ \to\ 0\qquad(t\to\infty),
+\]
+the supremum being over all such $f$, all places $r_i$ and all times $t_i\ge t$.
+\end{theorem}
+
+So from every starting profile the count beyond a point, in one record, is its classical mean plus a Gaussian
+fluctuation of order one at most. For the domain wall this was proved in~\cite{Sh}. For a start as in
+\cref{cor:pattern}, $T_r(t)-\E T_r(t)$ converges in law to the centred Gaussian with variance $w(\mu_2-m^2)/4$. The
+proof is in \cref{app:gauss}.
+
+For periodic starts the whole field of fluctuations has an explicit limit.
+
+\begin{theorem}\label{thm:field}
+\phantomsection\label{nt:g}Let $g$ be periodic with values in $[0,1]$, with mean $m$ and mean square $\mu_2$ over a period. Let $f$ agree with $g$
+on $[-t^2,t^2]$ and vanish outside, and let $r_i=\lfloor x_i\sqrt t\rfloor$,
+$t_i=\tau_it$. Then the variables $T_{r_i}(t_i)-\E T_{r_i}(t_i)$ converge jointly in law to a centred Gaussian family
+$G(x_i,\tau_i)$, and for $\tau_1\le\tau_2$
+\[
+ \mathrm{Cov}\bigl(G(x_1,\tau_1),G(x_2,\tau_2)\bigr)=\frac{w(\mu_2-m^2)}{2\sqrt2\,\pi}\int_0^{\tau_1}
+ \exp\Bigl(-\frac{(x_1-x_2)^2}{4(\tau_1+\tau_2-2s)}\Bigr)\frac{ds}{\sqrt{s(\tau_1+\tau_2-2s)}} .
+\]
+The covariance equals
+\[
+ \begin{cases}
+ \frac w4(\mu_2-m^2)\,\mathrm{erfc}\bigl(|x_1-x_2|/\sqrt{8\tau}\bigr)&\text{if }\tau_1=\tau_2=\tau,\\[2pt]
+ \frac w{2\pi}(\mu_2-m^2)\arcsin\sqrt{2\tau_1/(\tau_1+\tau_2)}&\text{if }x_1=x_2.
+ \end{cases}
+\]
+\end{theorem}
+
+So at one point the fluctuations at two times have a correlation that does not depend on the pattern
+(\cref{fig:f27}):
+\[
+ \tfrac2\pi\arcsin\sqrt{2\tau_1/(\tau_1+\tau_2)} .
+\]
+It depends only on the ratio
+of the times and falls off like the square root of $\tau_1/\tau_2$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figs/f27.pdf}
+\caption{Start $1010\ldots$, real noise, exact second moments at $t=8$ and $t=32$ against the limit of
+\cref{thm:field}: covariance of two places at one time, and of two times at one place.}
+\label{fig:f27}
+\end{figure}
+
+The two starts in the last sentence of \cref{cor:pattern} have the same average density at every scale. One is a pure state, the other the
+infinite temperature state at filling $m$. Their fluctuations from record to record differ for ever. The long time
+results are proved in \cref{app:limit,app:cor}.
+
+\section{What the theorems look like}\label{sec:pictures}
+\Cref{fig:f02,fig:f03,fig:f04,fig:f05} show single records for two starts, the domain wall and $1010\ldots$, and
+\cref{fig:f06,fig:f07} compare the spread over records with the normal law of the right variance.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f02.pdf}
+\caption{Domain wall, $t=8$: the average density and the densities of three noise records.}
+\label{fig:f02}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f03.pdf}
+\caption{Start $1010\ldots$, $t=8$. The average is flat at $1/2$; single records are not.}
+\label{fig:f03}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.8\linewidth]{figs/f04.pdf}
+\caption{One record from the domain wall, density against site and time.}
+\label{fig:f04}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.8\linewidth]{figs/f05.pdf}
+\caption{One record from $1010\ldots$, density minus its average. The deviations do not die out.}
+\label{fig:f05}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f06.pdf}
+\caption{Domain wall, $t=6$: the number $T_0$ in $1000$ noise records and the normal law with the variance of
+\cref{thm:chain} (\cref{thm:gauss} gives the normal law in the limit).}
+\label{fig:f06}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f07.pdf}
+\caption{The same for the start $1010\ldots$.}
+\label{fig:f07}
+\end{figure}
+
+\paragraph{The identity.} \Cref{fig:f22} compares the two kinds of noise, and \cref{fig:f08,fig:f09,fig:f10} set \cref{thm:chain} beside the equations for the second
+moments and beside samples of the random circuit. The source $q$ differs greatly between the two starts
+(\cref{fig:f11,fig:f12}), yet one kernel serves both.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f08.pdf}
+\caption{Domain wall: $\Var T_0(t)$ from \cref{thm:chain} (line), from the moment equations (circles) and
+from samples (squares, two standard errors); the limit is $1/2\pi$. Real noise.}
+\label{fig:f08}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f09.pdf}
+\caption{The same for $1010\ldots$, with limit $1/8$.}
+\label{fig:f09}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f10.pdf}
+\caption{Domain wall: the variance at cut $r$ against $r/\sqrt{2t}$ and its limit (\cref{cor:wall}).}
+\label{fig:f10}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\linewidth]{figs/f11.pdf}
+\caption{Domain wall: the mean density and the source $q_a(s)$ at three times. The source spreads and weakens,
+and never stops.}
+\label{fig:f11}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\linewidth]{figs/f12.pdf}
+\caption{Start $1010\ldots$: the source is uniform in space and dies like $e^{-8s}$; all of the variance is
+created before time one.}
+\label{fig:f12}
+\end{figure}
+
+\paragraph{The kernel.} \Cref{fig:f13,fig:f14,fig:f15} show the kernel and \cref{fig:f16,fig:f17,fig:f18} its
+approach to $\frac w2h_t$. At $k=0$ the right side of \eqref{eq:J} has a square root singularity at $z=0$, and
+expanding it gives the total weight
+\begin{equation}\label{eq:mass}
+ \sum_xJ_t(x)=1-\frac{3}{2\sqrt{2\pi t}}+O(t^{-3/2})\ \ (w=2),\qquad
+ \frac12\Bigl(1-\frac1{\sqrt{2\pi t}}\Bigr)+O(t^{-3/2})\ \ (w=1).
+\end{equation}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figs/f13.pdf}
+\caption{The kernel $J_t$ for real noise (circles) and the walk $h_t$ (line).}
+\label{fig:f13}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f14.pdf}
+\caption{The ratio $J_t(x)/h_t(x)$; it tends to $w/2$.}
+\label{fig:f14}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figs/f15.pdf}
+\caption{$J_t(k)$ at $t=10$: the part from the pole at $\zeta=c$ (\cref{app:limit}), the remainder, and the limit
+$\frac w2h_t(k)$.}
+\label{fig:f15}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f16.pdf}
+\caption{The total weight $\sum_xJ_t(x)$ and the asymptotes of \cref{eq:mass}.}
+\label{fig:f16}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f17.pdf}
+\caption{The distance in \cref{thm:limit}, and lines $\propto t^{-1/2}$.}
+\label{fig:f17}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f18.pdf}
+\caption{The difference between the exact variance and the long time form for four starts.}
+\label{fig:f18}
+\end{figure}
+
+\paragraph{Patterns.} \Cref{cor:pattern} applies to every periodic pattern, and to any pattern whose interval averages converge uniformly. The limit depends on $m$ and $\mu_2$ and on nothing else (\cref{fig:f19,fig:f20}), and it needs the start to be sharp: the pattern $1010\ldots$ and the half filled mixed state have the same density at large scales, with variances $w/16$ and $0$. In computations random patterns of filling $1/2$ behave like the periodic ones (\cref{fig:f21}); the corollary does not cover them, since their interval averages do not converge uniformly.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f19.pdf}
+\caption{Periodic starts: $\Var T_0(t)$ from \cref{thm:chain}; dashed, $m(1-m)/2$. Real noise.}
+\label{fig:f19}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f20.pdf}
+\caption{The variance at $t=200$ against the filling $m$ of periodic starts, and $w\,m(1-m)/4$.}
+\label{fig:f20}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{figs/f21.pdf}
+\caption{Three random patterns of filled and empty sites, and the mixed state with every site half filled.}
+\label{fig:f21}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f22.pdf}
+\caption{Real and complex noise from the domain wall; dashed, $w/4\pi$.}
+\label{fig:f22}
+\end{figure}
+
+\paragraph{Where the variance is stored.} The mirror formula \eqref{eq:forward} reads here
+\[
+ \Var T_r(t)=2w\int_0^t\sum_ap_{t-s}(a-r)^2\,\E|X_{a,a+1}(s)|^2\,ds .
+\]
+The observable is averaged, and the coherences of the record do the work. For a periodic start of filled and empty sites with filling $m$ the mean square coherence between
+neighbours, averaged over a period, decays only like $m(1-m)/\sqrt{8\pi s}$ (\cref{app:gauss} and \cref{fig:f23}), the weight $\sum_np_{t-s}(n)^2$ like $1/\sqrt{8\pi(t-s)}$, and
+$\int_0^tds/\sqrt{s(t-s)}=\pi$ for every $t$. This gives $w\,m(1-m)/4$ again. \Cref{fig:f24} shows how coherences
+spread from a domain wall.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.85\linewidth]{figs/f23.pdf}
+\caption{Mean square coherence of neighbouring sites against time for two periodic starts (moment equations)
+and $m(1-m)/\sqrt{8\pi s}$.}
+\label{fig:f23}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.65\linewidth]{figs/f24.pdf}
+\caption{$\E|X_{mn}|^2$ for $m\ne n$ at $t=20$ from the domain wall.}
+\label{fig:f24}
+\end{figure}
+
+\section{Seeing it in an experiment}\label{sec:experiment}
+The ingredients are a lattice of fermions, or in one dimension of hard core bosons, which have the same density
+statistics, a tunnelling strength that can be driven by a chosen noise signal, and a way to count atoms on one side of
+a cut. Charge density wave starts such as $1010\ldots$ are routine in cold atom experiments on relaxation. A fluctuating real
+tunnelling amplitude, the Hamiltonian increment $(|a\rangle\langle a{+}1|+\mathrm{h.c.})\,dB_a$, is on a chain the
+real noise of this paper after the change of basis $a_x\to i^xa_x$, which does not change densities. Program the
+noise signal once and keep it. Average the count over many shots with that signal; this is one value of $T$. Repeat
+with many signals. The theory predicts that the mean density flattens within a few tunnelling times while the variance
+of $T$ over signals rises to $w\,m(1-m)/4$ and stays (\cref{fig:f09,fig:f19}). Starting instead from an infinite
+temperature cloud at the same filling removes the effect. A digital quantum circuit with random two site rotations is
+another realisation, and \cref{thm:graph} covers any connectivity.
+
+The difficulty is shot noise. Within one record the count has a quantum variance that grows like $\sqrt t$, while the
+variance between records stays of order one. So the number of shots per record needed to see the effect grows like
+$\sqrt t$ (\cref{fig:f25}), which is mild. One also needs the tunnelling signal to be reproduced from shot to shot.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figs/f25.pdf}
+\caption{Domain wall: quantum variance within a record (averaged over records) and variance between records;
+their ratio is the number of shots at which the two are equal.}
+\label{fig:f25}
+\end{figure}
+
+\section{Computation}\label{sec:code}
+\Cref{thm:chain} is also a fast algorithm. The equations for the second moments have about $N^2$ unknowns on $N$
+sites; the formula needs the heat equation and one numerical Laplace inversion, and its cost grows like the size of
+the system (\cref{fig:f26}). For both noises and four different starts
+the two differ by at most $5\cdot10^{-8}$ at time $0.5$, $2\cdot10^{-10}$ at time $3$ and less than $10^{-11}$ at time $12$, and samples of the random circuit agree within their errors. \Cref{thm:general} was checked with exact matrix
+exponentials for a system of dimension four with a drift and three noises, and \cref{thm:graph} on a graph of five
+sites with a cycle, to $10^{-12}$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.8\linewidth]{figs/f26.pdf}
+\caption{Running time of the formula and of the moment equations on one core.}
+\label{fig:f26}
+\end{figure}
+
+\section{Open problems}\label{sec:auto0}
+\begin{enumerate}
+\item In $\Z^d$ the weight in \cref{thm:graph} for a half space is again the coherence of a domain wall. Is there a
+closed transform for it, and does it tend to the heat kernel? The step that fails is the solution of the second moment
+equations: the particular solution of \cref{lem:particular} still works, but the coherences of the $d$ bond directions
+are coupled.
+\item Is the convergence in \cref{thm:field} a convergence of processes, and are the limit paths H\"older of
+exponent $\frac14$ in time? \Cref{thm:gauss} gives finitely many points. The step that is missing is a moment bound
+for increments that is uniform in $t$.
+\item For a noisy XXZ chain \eqref{eq:back} still holds, but $\bar\rho_s$ is not fixed by the density. Is the variance
+at large times a quadratic functional of the gradient of the average density? The step that is missing is control of
+$\bar\rho_s$ beyond local equilibrium and of its correlation with $O_{t,s}$.
+\item Is the error in \cref{thm:limit} of order $t^{-1/2}$ without the logarithm? Our bound loses it in
+$\int_0^t(1+t-s)^{-1/2}(1+s)^{-1}ds$, using only $q_a(s)\le C/(1+s)$, which is attained by the domain wall on a region
+of size $\sqrt s$ but not everywhere.
+\item Monitored or dissipative noise is not unitary. Which part of \cref{thm:general} survives? The average
+$\bar\rho_s$ then obeys a nonlinear equation and $T(t)$ is no longer $\tr(O_{t,s}\rho_s)$ with independent factors.
+\end{enumerate}
+
+\section*{Code and data availability}
+\sloppy The programs \texttt{noisevar.py} (the formula, the moment equations and the sampler),
+\texttt{check\_theorem.py} and \texttt{check\_general.py} with their outputs, and \texttt{figs.py}, which draws all
+figures, accompany this paper at \url{https://github.com/yspennstate/a-flat-density-that-remembers}.
+Math Brain, a shared research memory, is described at \url{https://github.com/yspennstate/math-brain-public},
+and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain Framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\appendix
+\section{The transform of the kernel}\label{app:kernel}
+We solve the second moment equations of the chain for finitely supported $f$, and apply the answer to the domain wall
+by letting the number of particles grow. \leavevmode\phantomsection\label{nt:W}For $m,n\in\Z$ let $W_{mn}=\E|X_{mn}|^2$, and for $m\ne n$ let
+$P_{mn}=\E\bigl(X_{mm}X_{nn}-|X_{mn}|^2\bigr)$.
+
+\begin{lemma}\label{lem:moments}
+$W$ and $P$ obey closed linear equations, the sum over bonds of the following. For bond $a$, with $b=a+1$: an index
+equal to $a$ or $b$, the other index lying outside $\{a,b\}$, jumps to the other end at rate one, in $W$ and in $P$;
+$P_{ab}$ does not change; and
+\begin{align*}
+ \dot W_{aa}&=2(W_{ab}-W_{aa})+2wW_{ab}+2P_{ab},\qquad\text{the same for $\dot W_{bb}$ with $a$, $b$ exchanged},\\
+ \dot W_{ab}&=W_{aa}+W_{bb}-2W_{ab}-2wW_{ab}-2P_{ab} .
+\end{align*}
+At time zero $W=\mathrm{diag}(f^2)$ and $P_{mn}=f_mf_n$. So $P$ is the two particle function of the symmetric
+exclusion process.
+\end{lemma}
+\begin{proof}
+For an index outside the bond, $(X_{an},X_{bn})$ is rotated by the bond, which exchanges the mean squares at rate one.
+The minors $X_{mm}X_{nn}-|X_{mn}|^2$ are the diagonal entries of the second exterior power of $X$, which is rotated in
+the same way; the minor of $\{a,b\}$ itself is invariant. For the entries on the bond, It\^o's formula gives
+$d(X_{aa}^2)=2X_{aa}(X_{bb}-X_{aa})\,dt+2w|X_{ab}|^2dt$ plus a martingale, which is the first line, since
+$\E X_{aa}X_{bb}=P_{ab}+W_{ab}$. The sum of the squares of the block, $X_{aa}^2+X_{bb}^2+2|X_{ab}|^2$, is invariant
+under the bond, which gives the second line.
+\end{proof}
+
+The equations for $W$ have the source $P$. The next observation removes everything that does not come from a gradient.
+
+\leavevmode\phantomsection\label{nt:kappa}\begin{lemma}\label{lem:particular}
+Let $\kappa=p_t*(f^2)$. Then $W^\circ_{mn}=\delta_{mn}\kappa_m$ with $P^\circ_{a,a+1}=(\kappa_a+\kappa_{a+1})/2$
+solves the equations for $W$ in \cref{lem:moments}, with $W^\circ=W$ at time zero.
+\end{lemma}
+\begin{proof}
+Bond $a$ gives $\dot W_{aa}=-2\kappa_a+(\kappa_a+\kappa_{a+1})=\kappa_{a+1}-\kappa_a$, and the two bonds at $a$ add up
+to $\Delta\kappa_a$. It gives $\dot W_{a,a+1}=\kappa_a+\kappa_{a+1}-(\kappa_a+\kappa_{a+1})=0$. The other bonds move
+one index of an off diagonal entry to another off diagonal entry, where $W^\circ$ vanishes.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:Lambda}Hence $Z=W-W^\circ$ starts from zero, obeys the same equations with $P$ replaced by $-\Lambda$, where
+$\Lambda_a=P^\circ_{a,a+1}-P_{a,a+1}$, and $V_s(a)=Z_{a,a+1}(s)=\E|X_{a,a+1}(s)|^2$. The source on bond $a$ is
+$-2\Lambda_a$ at $(a,a)$ and $(a+1,a+1)$ and $+2\Lambda_a$ at $(a,a+1)$ and $(a+1,a)$. \leavevmode\phantomsection\label{nt:Phi}Let
+$\Phi=\kappa-\rho^2$ and $d_{mn}=\rho_m\rho_n-P_{mn}$. Then
+\begin{equation}\label{eq:Lambda}
+ \Lambda_a=\tfrac12(\Phi_a+\Phi_{a+1})+\tfrac12q_a+d_{a,a+1},\qquad\partial_s\Phi_a=\Delta\Phi_a+q_a+q_{a-1},
+\end{equation}
+with $\Phi=0$ at time zero, and $d$ starts from zero and solves the two particle exclusion equation with the source
+$q_a$ on the pair $\{a,a+1\}$: for a neighbouring pair, two independent walks differ from two exclusion particles by
+exactly $(\rho_{a+1}-\rho_a)^2$ on the product $\rho\rho$. Thus $\Phi$, $d$ and $\Lambda$ are produced by $q$ alone.
+
+\leavevmode\phantomsection\label{nt:Y}\begin{lemma}\label{lem:solve}
+Let hats denote Laplace transforms in time and Fourier transforms in the bond, $\hat V(k)=\sum_a\hat V(a)e^{-ika}$. Then
+\[
+ \hat V=\frac{\zeta\,(\zeta^2-2c\zeta+1)}{q_w(\zeta)}\,\hat\Lambda,\qquad
+ \hat\Lambda=\frac{c\,(1-\zeta^2)}{2\,(\zeta^2-2c\zeta+1)\,(c-\zeta)}\,\hat q .
+\]
+\end{lemma}
+\begin{proof}
+Put \phantomsection\label{nt:yg}$y_g=\sum_a\hat Z_{a,a+g}\,e^{-ik(a+g/2)}$, which is even in $g$, and $\lambda=e^{-ik/2}\hat\Lambda$. Summing the
+equations of \cref{lem:moments} over $a$ at fixed $g$ gives
+\begin{align*}
+ zy_0&=(4w+4)\,c\,y_1-4y_0-4c\lambda,\\
+ zy_1&=2c\,(y_0+y_2)-(4+2w)\,y_1+2\lambda,\\
+ zy_g&=2c\,(y_{g-1}+y_{g+1})-4y_g\qquad(g\ge2).
+\end{align*}
+The bounded solution has $y_g=\zeta^{g-1}y_1$ for $g\ge1$. The second equation then gives
+$y_1=\zeta(cy_0+\lambda)/(c+w\zeta)$, and the first gives
+\[
+ y_0=-\frac{2\zeta(c-\zeta)}{q_w(\zeta)}\,\lambda,\qquad y_1=\frac{\zeta(\zeta^2-2c\zeta+1)}{q_w(\zeta)}\,\lambda ,
+\]
+which is the first formula. For the second use \eqref{eq:Lambda}. First
+$\hat\Phi=(1+e^{-ik})\hat q/(z+2-2\cos k)$ and $z+2-2\cos k=2c(\zeta^2-2c\zeta+1)/\zeta$, so the term
+$\frac12(\Phi_a+\Phi_{a+1})$ contributes $c\zeta\,\hat q/(\zeta^2-2c\zeta+1)$. Second, for the unordered pair at
+distance $g$ the \phantomsection\label{nt:Dg}transforms $D_g$ of $d$ obey $(z+4)D_g=2c(D_{g-1}+D_{g+1})$ for $g\ge2$ and
+$(z+2)D_1=2cD_2+e^{-ik/2}\hat q$, so $\hat d_{a,a+1}=\zeta\hat q/2(c-\zeta)$. Adding $\hat q/2$ to these two terms
+gives the formula.
+\end{proof}
+
+For $\mathrm{Re}\,z>0$ the denominators do not vanish: $\zeta=c$ only for $z=2c^2-2\le0$, and for $0<c<1$ the cubic
+$q_w$ has exactly one zero in the unit disc, which lies in $(-1,0)$, where $z<0$. Indeed
+$\mathrm{Im}\,[q_w(e^{i\varphi})e^{-2i\varphi}]=-c\sin2\varphi$, so the argument principle gives one zero, and
+$q_w(-1)<0<q_w(0)$.
+
+\begin{proof}[Proof of \eqref{eq:J}]
+For the domain wall $\rho_a-\rho_{a+1}=p_s(a)$, so $q_a(s)=p_s(a)^2$. Its Fourier transform is $e^{-4s}I_0(4cs)$, with Laplace
+transform
+$\zeta/2c(1-\zeta^2)$. By \cref{lem:solve}, $\hat V=c\,\zeta(1-\zeta^2)\,\hat q/2(c-\zeta)q_w(\zeta)$. Hence
+\[
+ 2w\,\hat V=2w\cdot\frac{c\,\zeta(1-\zeta^2)}{2(c-\zeta)q_w(\zeta)}\cdot\frac{\zeta}{2c(1-\zeta^2)}
+ =\frac{w\,\zeta^2}{2(c-\zeta)q_w(\zeta)} .\qedhere
+\]
+\end{proof}
+
+\section{Long times}\label{app:limit}
+Inverting \eqref{eq:J} with $\zeta$ as the variable gives, over a small circle about $0$,
+\begin{equation}\label{eq:contour}
+ J_t(k)=\frac1{2\pi i}\oint e^{zt}\,\frac{wc\,(1-\zeta^2)}{(c-\zeta)\,q_w(\zeta)}\,d\zeta,\qquad
+ z=2c(\zeta+1/\zeta)-4 .
+\end{equation}
+Since $q_w(c)=(w+1)c(1-c^2)$, moving the circle out past $\zeta=c$ leaves the term $\frac w{w+1}e^{-(1-\cos k)t}$.
+For complex noise this is already the whole limit $\frac w2h_t(k)$. For real noise it is two thirds of the limit, and
+the remaining third comes from the neighbourhood of $\zeta=1$.
+
+\begin{proof}[Proof of \cref{thm:limit}]
+\phantomsection\label{nt:D}Let $D=J-\frac w2h$. Its transform is
+\[
+ \hat D=\frac{w\zeta\,n(\zeta)}{4\,(c-\zeta)\,q_w(\zeta)\,(1-c\zeta)},\qquad
+ n(\zeta)=-c+(2-w)\zeta+(2w-1)c\zeta^2-w\zeta^3,
+\]
+since the transform of $h_t(k)$ is $\zeta/2(c-\zeta)(1-c\zeta)$. As in \eqref{eq:contour},
+\[
+ D_t(k)=\frac1{2\pi i}\oint e^{zt}\,\frac{wc\,(1-\zeta^2)\,n(\zeta)}{2\zeta\,(c-\zeta)\,q_w\,(1-c\zeta)}\,d\zeta .
+\]
+The differential under the integral is unchanged under $(c,\zeta)\to(-c,-\zeta)$, so $D_t(k)$ is a smooth function of
+period $2\pi$. For $t\le1$ the bound is clear: $J_t\ge0$, so $\sum_xJ_t(x)=J_t(k{=}0)$, which is bounded. Let $t\ge1$
+and first $|k|\le k_0$ with $k_0$ small, let $\eta=\eta_0t^{-1/2}$, and enlarge the circle to $|\zeta|=R$, where $R$
+is $1-\eta$ or $1-3\eta$, whichever is farther from $c$. One passes the zero of $q_w$ in $(-1,0)$, whose term is
+exponentially small because $z<-8+o(1)$ there, and possibly $\zeta=c$, only if $1-c>\eta$, that is $k^2\ge c_0\eta$;
+its residue is bounded and carries $e^{-(1-\cos k)t}$, so it is at most $Ce^{-\sqrt t/C}$. On the circle
+$\zeta=Re^{i\varphi}$ we have $\mathrm{Re}\,z\le-k^2/3-\varphi^2/4+C\eta^2$ and
+\[
+ |c-\zeta|\ge\tfrac1C\max(\eta,|\varphi|),\quad|1-\zeta|\ge\eta,\quad|q_w(\zeta)|\ge\tfrac1C|1-\zeta|,
+ \quad|1-c\zeta|\ge\tfrac1C|1-\zeta| ,
+\]
+the last two because the zeros concerned lie on $[1,\infty)$. At $c=1$ the polynomial $n$ has a double zero at
+$\zeta=1$, so $|n|\le C(|1-\zeta|^2+k^2)$. Hence the integrand is at most
+\[
+ C\,\frac{|1-\zeta|^2+k^2}{|c-\zeta|\,|1-\zeta|}\le C\Bigl(1+\frac{1-c}{\eta}+\frac{k^2}{\eta^2}\Bigr)\le
+ C\,(1+k^2t).
+\]
+Integrating in $\varphi$ gives $|D_t(k)|\le C\bigl(t^{-1/2}e^{-k^2t/6}+e^{-\sqrt t/C}\bigr)$. To bound
+$\partial_kD_t$ differentiate under the integral on the same circle, using $|\partial_kc|\le|k|$. The exponential
+gives a factor $t\,|\partial_cz|\le Ct$, and each of the factors $n$, $c-\zeta$, $q_w$, $1-c\zeta$ costs at most
+$C/\eta^2$. So the derivative of the integrand is at most $C|k|\,t\,(1+k^2t)e^{t\,\mathrm{Re}\,z}$. The residue at
+$\zeta=c$ depends on $k$ only through $e^{-(1-\cos k)t}$. Hence
+$|\partial_kD_t(k)|\le C(e^{-k^2t/8}+e^{-\sqrt t/C})$. For $|k|\ge k_0$ all the singularities of $\hat D$ lie in
+$\mathrm{Re}\,z\le-1/C$, so $D_t(k)$ and $\partial_kD_t(k)$ are at most $Ce^{-t/C}$. By Carlson's inequality
+\[
+ \sum_x|D_t(x)|\le C\bigl(\|D_t\|_{L^2}\,\|\partial_kD_t\|_{L^2}\bigr)^{1/2}\le C\,(t^{-3/4}\,t^{-1/4})^{1/2}
+ =C\,t^{-1/2} .
+\]
+For the consequence, $\rho_a-\rho_{a+1}=\sum_xf_x\bigl(p_s(a-x)-p_s(a+1-x)\bigr)$ and $0\le f\le1$, so
+$|\rho_a-\rho_{a+1}|\le\max p_s\le C(1+s)^{-1/2}$ and $q_a(s)\le C/(1+s)$. The error in the variance is therefore at
+most $C\int_0^t(1+t-s)^{-1/2}(1+s)^{-1}ds$.
+\end{proof}
+
+\section{The two consequences}\label{app:cor}
+\begin{proof}[Proof of \cref{cor:wall}]
+Here $\rho_a-\rho_{a+1}=p_s(a)$. In the limit $p_s(a)^2\approx e^{-a^2/2s}/4\pi s$, which is a normal density of
+variance $s$ divided by $2\sqrt{2\pi s}$, and $h_{t-s}$ is nearly normal of variance $t-s$. So
+$\sum_ah_{t-s}(a-r)p_s(a)^2\approx e^{-r^2/2t}/\bigl(2\sqrt{2\pi s}\sqrt{2\pi t}\bigr)$, and
+$\int_0^tds/2\sqrt{2\pi s}=\sqrt{t/2\pi}$. Apply \cref{thm:limit}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:pattern}]
+Cutting $f$ off at a distance much larger than $t$ changes $q_a(s)$, for $s\le t$ and $a$ within that distance over
+two of the cut point, by an amount that is exponentially small, and it changes the integral in \cref{thm:limit} by
+$o(1)$; so we use the uncut $f$. By \eqref{eq:Lambda},
+\begin{equation}\label{eq:energy}
+ \int_{s_0}^{t}\sum_ap_{t-s}(a-r)\,\bigl(q_a+q_{a-1}\bigr)(s)\,ds=\Phi_r(t)-\sum_ap_{t-s_0}(a-r)\,\Phi_a(s_0).
+\end{equation}
+The hypothesis gives $\Phi_a(s)=\kappa_a(s)-\rho_a(s)^2\to\mu_2-m^2$ uniformly in $a$ as $s\to\infty$. Fix a large
+$S$. We have $h_\tau=p_{\tau/2}$, and $p_{\tau/2}(x)\le C\,p_\tau(x)$ for all $x$: the ratio is largest at $x=0$,
+because \phantomsection\label{nt:I}$p_s(x)=e^{-2s}I_x(2s)$, with $I_x$ the modified Bessel function, and $I_{x+1}(s)/I_x(s)$ increases with $s$. So the part $s>S$ of the integral in
+\cref{thm:limit} is at most a constant times the left side of \eqref{eq:energy} with $s_0=S$, whose right side tends
+to $0$ as $t\to\infty$ and then $S\to\infty$. For $s\le S$ one may replace $h_{t-s}$ by $h_t$, with an error
+$O(S^2/t)$. Summing the second equation in \eqref{eq:Lambda} against $h_t(\cdot-r)$,
+\[
+ \sum_ah_t(a-r)\int_0^S\bigl(q_a+q_{a-1}\bigr)ds=\sum_ah_t(a-r)\,\Phi_a(S)+O(S/t),
+\]
+and replacing $q_{a-1}$ by $q_a$ on the left costs $O(S/\sqrt t)$. Hence the part $s\le S$ tends to
+$(\mu_2-m^2)/2$ as $t\to\infty$ and then $S\to\infty$. Multiply by $w/2$.
+\end{proof}
+
+\section{Gaussian fluctuations from every starting profile}\label{app:gauss}
+Take real noise; the changes for complex noise are at the end. The bound on the variance comes first. By
+\cref{thm:limit} it is enough to bound $\int_0^t\sum_ah_{t-s}(a-r)q_a\,ds$. Since $h_\tau\le C\,p_\tau$ pointwise, as
+in the proof of \cref{cor:pattern}, this is at most $C$ times the left side of \eqref{eq:energy} with $s_0=0$, which is
+$C\,\Phi_r(t)\le C$.
+
+\begin{lemma}\label{lem:ito}
+With $p_s$ the walk kernel, the covariance over the noise of $X_{ii}(t)$ and $X_{kk}(t)$ is
+$2w\int_0^t\sum_ap'_{t-s}(i-a)\,p'_{t-s}(k-a)\,V_s(a)\,ds$.
+\end{lemma}
+\begin{proof}
+Polarise \eqref{eq:forward} with $O$ the projections on the sites $i$ and $k$.
+\end{proof}
+
+\paragraph{The coherences.} \leavevmode\phantomsection\label{nt:K}Write $V_s(a)=\E|X_{a,a+1}(s)|^2$. By \cref{lem:solve},
+$V_s=\int_0^sK_x*q(s-x)\,dx$, where $\hat K=c\zeta(1-\zeta^2)/2(c-\zeta)q_w(\zeta)$ is the Laplace transform of
+$K_x(k)$.
+
+\begin{lemma}\label{lem:K}
+$\sum_a|K_x(a)|\le C(1+x)^{-1/2}$. Consequently, for every $0\le f\le1$ and all $i\ne k$,
+\[
+ \E|X_{ik}(s)|^2\le C\,\frac{\ln(2+s)}{\sqrt{1+s}} .
+\]
+\end{lemma}
+\begin{proof}
+As in \eqref{eq:contour}, $K_x(k)$ is the integral of $e^{zx}c^2(1-\zeta^2)^2/\zeta(c-\zeta)q_w(\zeta)$ over a small
+circle, divided by $2\pi i$. Use the contour of the proof of \cref{thm:limit} with $\eta=\eta_0x^{-1/2}$. On it the
+integrand is at most $C|1-\zeta|/|c-\zeta|\le C(1+k^2x^{1/2})$, and the residue at $\zeta=c$ equals
+$(1-c^2)e^{-(1-\cos k)x}/(w+1)$. For $x\ge1$ and small $k$ this gives $|K_x(k)|\le C\bigl((x^{-1/2}+k^2)e^{-k^2x/C}+e^{-\sqrt x/C}\bigr)$.
+Differentiating under the integral costs at most $|k|x$, and gives $|\partial_kK_x(k)|\le
+C(e^{-k^2x/C}+e^{-\sqrt x/C})$. For the other $k$ both are exponentially small, and for $x<1$ they are bounded.
+Carlson's inequality gives $\|K_x\|_1\le C(x^{-3/4}x^{-1/4})^{1/2}$.
+
+Now $q_a(u)\le C/(1+u)$, so $V_s(a)\le C\int_0^s(1+x)^{-1/2}(1+s-x)^{-1}dx\le C\ln(2+s)/\sqrt{1+s}$. For a general
+pair write $\E|X_{ik}|^2=\alpha-c$, where $\alpha=\mathrm{Cov}(X_{ii},X_{kk})$ and
+$c=\E[X_{ii}X_{kk}-|X_{ik}|^2]-\rho_i\rho_k$. By \cref{lem:ito},
+$\alpha=2w\int_0^s\sum_ap'_x(i-a)\,p'_x(k-a)\,V_{s-x}(a)\,dx$ with $p'_x(j)=p_x(j)-p_x(j-1)$, and
+$\|p'_x\|_2^2\le C(1+x)^{-3/2}$. The function $c$ obeys the two particle exclusion equation with the source $-q$ on
+neighbouring pairs, and two exclusion particles are on neighbouring sites after time $x$ with probability at most
+$C(1+x)^{-1/2}$, by their negative dependence~\cite{BBL}. Both bounds give $C\ln(2+s)/\sqrt{1+s}$.
+\end{proof}
+
+\paragraph{The variance of the quadratic variation.} \phantomsection\label{nt:alpha}Let $\varphi=\sum_i\lambda_i1_{(r_i,\infty)}$, so that
+$Y=\tr(X(t)\varphi)$, let $M_s$ be the mean of $Y$ given the noise up to time $s$, and $\langle M\rangle$ its quadratic
+variation. Given $X(s)=X$ one has $Y=\tr(XA)$, where $A$ has the law of the process started from $\varphi$ and run for
+$\tau=t-s$. Put $\mathcal V_\tau(X)=\Var\tr(XA)$. Then $\E[\langle M\rangle_t\,|\,\text{noise up to }s]=\langle
+M\rangle_s+\mathcal V_{t-s}(X(s))$, and hence
+\begin{equation}\label{eq:varQ}
+ \Var\langle M\rangle_t=\int_0^t\sum_b\E\bigl(D_b\mathcal V_{t-s}(X(s))\bigr)^2ds,
+\end{equation}
+with \phantomsection\label{nt:Db}$D_b$ the derivative along the rotation of the bond $(b,b+1)$. Sign changes of single sites commute with the noise
+in law, so $\mathcal V_\tau(X)=\sum_{i,k}\alpha_{ik}X_{ii}X_{kk}+2\sum_{i\ne k}u_{ik}X_{ik}^2$, where
+$\alpha_{ik}=\mathrm{Cov}(A_{ii},A_{kk})$ and $u_{ik}=\E A_{ik}^2$ at time $\tau$. Note that these belong to $A$ and do
+not know the start $f$. \phantomsection\label{nt:chi}Put $\chi_b=u_{b,b+1}$ and $\epsilon=\alpha-2\chi\delta$.
+
+\begin{lemma}[{\cite[Lemmas 36 and 37]{Sh}}]\label{lem:norms}
+For every $\varphi$ as above and with $L=\ln(2+\tau)$, $\sum_b(\chi_b-\chi_{b+1})^2\le C(1+\tau)^{-3/2}$,
+\[
+ \sum_b\Bigl(\sum_k|\epsilon_{bk}-\epsilon_{b+1,k}|\Bigr)^2\le\frac{CL^2}{(1+\tau)^{3/2}},\qquad
+ \sum_b\sum_{k\ne b,b+1}(u_{bk}-u_{b+1,k})^2\le\frac{CL^2}{1+\tau},
+\]
+where $C$ depends only on $m$ and $\max|\lambda_i|$.
+\end{lemma}
+
+A rotation of the bond $(b,b+1)$ changes $X_{bb}$ at the rate $2X_{b,b+1}$. Differentiating gives
+\begin{multline*}
+ \tfrac14D_b\mathcal V_\tau=X_{b,b+1}\Bigl[2(\chi_b-\chi_{b+1})X_{b+1,b+1}+\sum_k(\epsilon_{bk}-\epsilon_{b+1,k})X_{kk}\Bigr]\\
+ +2\sum_{k\ne b,b+1}(u_{bk}-u_{b+1,k})\,X_{bk}X_{b+1,k}.
+\end{multline*}
+Here $0\le X_{kk}\le1$, and $\sum_kX_{b+1,k}^2\le1$ because $0\le X\le1$. By Cauchy--Schwarz the square of the last sum
+is at most $\sum_k(u_{bk}-u_{b+1,k})^2X_{bk}^2$. Taking expectations, \cref{lem:K} bounds $\E X_{b,b+1}^2(s)$ and
+$\E X_{bk}^2(s)$, and \cref{lem:norms} bounds the rest:
+\[
+ \sum_b\E\bigl(D_b\mathcal V_\tau(X(s))\bigr)^2\le C\,\frac{\ln(2+s)}{\sqrt{1+s}}\cdot\frac{\ln^2(2+\tau)}{1+\tau}.
+\]
+By \eqref{eq:varQ} with $\tau=t-s$,
+\begin{equation}\label{eq:small}
+ \Var\langle M\rangle_t\le C\,\frac{\ln^4(2+t)}{\sqrt{1+t}} .
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:gauss}]
+We have $\E\langle M\rangle_t=v$, and $v\le v_0$ for a constant $v_0$ by the first part. So \eqref{eq:small} says that
+$\langle M\rangle_t-v\to0$ in probability, uniformly. Let $\sigma$ be the first time at which $\langle M\rangle$
+reaches $v_0+1$, or $t$. Then $\Prob(\sigma<t)\to0$, and
+$\E\exp\bigl(i\theta(M_{\sigma}-M_0)+\theta^2\langle M\rangle_{\sigma}/2\bigr)=1$. Since
+$\langle M\rangle_{\sigma}\le v_0+1$ and $\langle M\rangle_{\sigma}-v\to0$ in probability, this gives
+$\E e^{i\theta(M_{\sigma}-M_0)}-e^{-\theta^2v/2}\to0$. Finally $M_t-M_0=Y-\E Y$, and it differs from
+$M_{\sigma}-M_0$ only if $\sigma<t$.
+\end{proof}
+
+\paragraph{Several times.} Now let $Y=\sum_i\lambda_iT_{r_i}(t_i)$, and \phantomsection\label{nt:Ptau}write $P_\tau$ for the heat semigroup. For
+$s\ge t_i$ the term $T_{r_i}(t_i)$ is known, and for $s<t_i$ its mean given the noise up to $s$ is
+$\tr\bigl(X(s)P_{t_i-s}1_{(r_i,\infty)}\bigr)$. So the conditional variance $\mathcal V_u(X)$ of $Y$ given $X(u)=X$ is a
+sum over the pairs with $t_i,t_j>u$. Take $t_i\le t_j$ and condition on the noise up to time $t_i$: the covariance of
+the pair is $\mathrm{Cov}(\tr(XA),\tr(XB))$, where $A$ and $B$ are carried by the same noise for the time $t_i-u$ from
+$1_{(r_i,\infty)}$ and from
+\[
+ P_{t_j-t_i}1_{(r_j,\infty)}=\sum_yp_{t_j-t_i}(y-r_j)\,1_{(y,\infty)} .
+\]
+This is an average of walls. \Cref{lem:norms} holds for the sum and the difference of two walls wherever they are,
+hence by polarisation for the mixed quantities $\mathrm{Cov}(A_{ii},B_{kk})$ and $\E A_{ik}B_{ik}$ of two walls, and by
+the triangle inequality for an average of walls, with the same constants. The displayed formula for $D_b\mathcal V$ is
+linear in these quantities. So each pair obeys the bound above with $\tau=t_i-u$, and integrating over $u<t_i$ gives
+\eqref{eq:small} with $t$ replaced by $\min_it_i$. The rest of the proof is unchanged.
+
+\paragraph{Proof of \cref{thm:field}.} By \cref{thm:gauss} only the covariance is needed. For $t_1\le t_2$, condition
+on the noise up to $t_1$ and polarise \eqref{eq:forward}:
+\[
+ \mathrm{Cov}\bigl(T_{r_1}(t_1),T_{r_2}(t_2)\bigr)=2w\int_0^{t_1}\sum_ap_{t_1-s}(a-r_1)\,p_{t_2-s}(a-r_2)\,V_s(a)\,ds .
+\]
+For periodic $g$ in place of $f$ the coherence $V_s$ is periodic in $a$, and the cut at $\pm t^2$ changes the sum
+by $o(1)$, because $p_{t_1-s}p_{t_2-s}$ and the kernel $K$ reach that far with negligible weight. Its mean over a period is
+\phantomsection\label{nt:Vbar}$\bar V(s)=\int_0^sK_x(0)\,\bar q(s-x)\,dx$, where $K_x(0)=\sum_aK_x(a)$ and $\bar q$ is the mean of $q$ over a period.
+Here $\bar q$ decays exponentially, and $\int_0^\infty\bar q=(\mu_2-m^2)/2$ by the second equation in \eqref{eq:Lambda}.
+At $k=0$ the transform of $K$ is $\zeta(1+\zeta)/2q_w(\zeta)$, which is analytic off the negative real axis and behaves like $1/\sqrt{2z}$ as $z\to0$, so
+$K_x(0)=(2\pi x)^{-1/2}(1+o(1))$. Hence $\bar V(s)=(\mu_2-m^2)(8\pi s)^{-1/2}(1+o(1))$. The part $V_s-\bar V(s)$ has
+mean zero over a period, so summed against the smooth weight $p_{t_1-s}p_{t_2-s}$ it gains a difference of the weight:
+it contributes at most $C\ln(2+s)s^{-1/2}\min\bigl((t_1-s)^{-1/2},(t_1-s)^{-1}\bigr)$, whose integral tends to $0$.
+Finally $\sum_ap_{t_1-s}(a-r_1)p_{t_2-s}(a-r_2)=p_{t_1+t_2-2s}(r_1-r_2)$, and the local limit theorem for $p$ gives the
+integral. The two special cases are elementary integrals.
+
+For complex noise $X$ and $A$ are Hermitian, squares of entries become squared moduli, $\epsilon=\alpha-\chi\delta$,
+and $\mathcal V_\tau(X)=\sum\alpha_{ik}X_{ii}X_{kk}+\sum_{i\ne k}u_{ik}|X_{ik}|^2$. This is unchanged by diagonal
+unitaries, so it is enough to differentiate along one of the two directions of a bond, where the same formula holds
+with real parts of the entries and half the weights. \Cref{lem:norms} holds as it stands~\cite{Sh}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. A Claude
+Sonnet 5.6 (Anthropic) agent connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} derived the statements,
+wrote the proofs and programs and drafted the text. Two further Claude Sonnet 5.6 agents checked proofs, one of
+them rerunning the programs, and another revised the table of notation and the wording and checked the typesetting.
+These checks
+were made by models of one family and are not independent peer review. The proofs rest on the representation of
+Brownian functionals due to Clark and Ocone~\cite{Cl,Oc} and on the negative dependence theory of Borcea,
+Br\"and\'en and Liggett~\cite{BBL}; the model was introduced by Bernard and Jin~\cite{BJ}. The author set the
+research direction. The author takes full responsibility for the content of this paper.
+
+\begin{thebibliography}{99}
+\bibitem{BBL} J.~Borcea, P.~Br\"and\'en and T.~M. Liggett, Negative dependence and the geometry of polynomials,
+\emph{J. Amer. Math. Soc.} \textbf{22} (2009), 521--567.
+\bibitem{BEHM} D.~Bernard, F.~H.~L. Essler, L.~Hruza and M.~Medenjak, Dynamics of fluctuations in quantum simple
+exclusion processes, \emph{SciPost Phys.} \textbf{12} (2022), 042. arXiv:2107.02662.
+\bibitem{BJ} D.~Bernard and T.~Jin, Open quantum symmetric simple exclusion process, \emph{Phys. Rev. Lett.}
+\textbf{123} (2019), 080601.
+\bibitem{BJc} D.~Bernard and T.~Jin, Solution to the quantum symmetric simple exclusion process: the continuous case,
+\emph{Comm. Math. Phys.} \textbf{384} (2021), 1141--1185.
+\bibitem{BRS} M.~Bal\'azs, F.~Rassoul-Agha and T.~Sepp\"al\"ainen, The random average process and random walk in a
+space-time random environment in one dimension, \emph{Comm. Math. Phys.} \textbf{266} (2006), 499--545.
+\bibitem{Cl} J.~M.~C. Clark, The representation of functionals of Brownian motion by stochastic integrals,
+\emph{Ann. Math. Statist.} \textbf{41} (1970), 1282--1295.
+\bibitem{Oc} D.~Ocone, Malliavin's calculus and stochastic integral representations of functionals of diffusion
+processes, \emph{Stochastics} \textbf{12} (1984), 161--185.
+\bibitem{ABJ} M.~Albert, D.~Bernard, T.~Jin, S.~Scopa and S.~Wei, Universal classical and quantum fluctuations in the
+large deviations of current of noisy quantum systems: quantum symmetric simple exclusion and inclusion processes,
+\emph{Phys. Rev. E} \textbf{114} (2026), 034140. arXiv:2601.16883.
+\bibitem{CRD} J.~Costa, P.~Ribeiro and A.~De Luca, Emergence of universality in transport of noisy free fermions,
+arXiv:2504.00188.
+\bibitem{McC} E.~McCulloch, Typicality of entanglement growth and transport fluctuations in quantum symmetric
+exclusion processes, arXiv:2610.36048.
+\bibitem{Sh} Y.~Shmalo, \emph{An operator that draws random Young diagrams}, preprint, December 2026. \url{https://doi.org/10.5281/zenodo.25709494}
+\bibitem{SOV} P.~Mart\'inez-Azcona, A.~Kundu, A.~del Campo and A.~Chenu, Stochastic operator variance: an observable
+to diagnose noise and scrambling, \emph{Phys. Rev. Lett.} \textbf{131} (2023), 160202. arXiv:2302.12845.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\renewcommand{\arraystretch}{1.3}\pdflinkmargin=0pt
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.15\linewidth}p{0.08\linewidth}}
+Symbol & Meaning & Section & Defined \\ \hline\endhead
+$B_\alpha$, $H_0$, $V_\alpha$, $U_{t,s}$ & Brownian motions, drift, noise couplings, evolution from $s$ to $t$ & \mbox{\cref{sec:general}} & \mbox{p.~\pageref{nt:gen}} \\
+$\E$, $\Var$, $\mathrm{Cov}$, $\tr$, $\Prob$ & mean, variance and covariance over the noise, trace, probability & \mbox{\cref{sec:general}} & \mbox{p.~\pageref{nt:gen}} \\
+$\rho_0$, $\rho_s$, $\bar\rho_s$ & initial matrix, state at time $s$, its average & \mbox{\cref{sec:general}} & \mbox{p.~\pageref{nt:rho0}} \\
+$T(t)$, $O_{t,s}$, $\bar O_\tau$ & quantum mean of $O$, observable carried back, its average & \mbox{\cref{sec:general}} & \mbox{p.~\pageref{nt:O}} \\
+$M(s)$, $N(s)$ & the backward and forward martingales in the proof & \mbox{\cref{sec:general}} & \mbox{p.~\pageref{nt:M}} \\
+$\omega(O)$, $\|\cdot\|_1$ & spread of the eigenvalues of $O$, trace norm & \mbox{\cref{sec:general}} & \mbox{p.~\pageref{nt:omega}} \\
+$\kappa_e$, $w$, $X$, $f$, $\varphi$, $a$, $b$, $e$, $B_e$, $Z_e$ & edge rates, noise type, correlation matrix, starting profile, weights, sites, edges, real and complex Brownian motions & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:graph}} \\
+$Y(\tau)$ & the matrix $\mathrm{diag}(\varphi)$ evolved for time $\tau$ & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:Ytau}} \\
+$T_r$, $p_s$, $\rho_a$, $r$, $p'_x$ & count beyond $r$, walk kernel, mean density, position of the cut, difference of the kernel & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:chain}} \\
+$q_a$ & squared gradient of the mean density & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:q}} \\
+$J_t$ & the kernel: $2w$ times the coherence of a domain wall & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:J}} \\
+$z$, $k$, $c$, $\zeta$, $q_w$ & transform variables, $\cos(k/2)$, small root, cubic & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:z}} \\
+$h_t$ & walk with rate one half each way & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:h}} \\
+$m$, $\mu_2$ & limits of the interval averages of $f$ and of $f^2$ ($m$ also counts the noises $V_\alpha$ and labels sites) & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:m}} \\
+$Y$, $\lambda_i$, $v$ & combination of counts, its coefficients, its variance & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:Yg}} \\
+$g$, $x_i$, $\tau_i$, $r_i$, $t_i$, $G(x,\tau)$ & periodic pattern, scaled places and times, the places and times, limit Gaussian field ($g$ also denotes a distance in the first appendix) & \mbox{\cref{sec:fermions}} & \mbox{p.~\pageref{nt:g}} \\
+$W_{mn}$, $P_{mn}$ & mean squares of entries, mean two by two minors & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:W}} \\
+$\kappa$, $W^\circ$ & heat flow of $f^2$, the particular solution & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:kappa}} \\
+$Z$, $\Lambda_a$, $V_s$ & $W-W^\circ$, its source, neighbour coherence & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:Lambda}} \\
+$\Phi$, $d_{mn}$, $\Delta$ & $\kappa-\rho^2$, $\rho_m\rho_n-P_{mn}$, lattice Laplacian & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:Phi}} \\
+$\hat V$, $\hat q$, $\hat\Lambda$ & Laplace transforms in time, Fourier transforms in the bond & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:Y}} \\
+$y_g$, $\lambda$ & transforms at distance $g$, shifted source & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:yg}} \\
+$D_g$ & transforms of $d$ at distance $g$ & \mbox{\cref{app:kernel}} & \mbox{p.~\pageref{nt:Dg}} \\
+$D$, $D_t$, $n(\zeta)$ & $J-\frac w2h$ and the cubic in its transform & \mbox{\cref{app:limit}} & \mbox{p.~\pageref{nt:D}} \\
+$I_x$ & modified Bessel function & \mbox{\cref{app:cor}} & \mbox{p.~\pageref{nt:I}} \\
+$K_x$, $V_s(a)$ & kernel of the coherences, coherence of neighbours & \mbox{\cref{app:gauss}} & \mbox{p.~\pageref{nt:K}} \\
+$\alpha$, $u$, $A$, $M_s$, $\mathcal V_\tau$, $B$ & second moments of $A$, the carried observables $A$ and $B$, the martingale of $Y$, and $\Var\tr(XA)$ & \mbox{\cref{app:gauss}} & \mbox{p.~\pageref{nt:alpha}} \\
+$\chi_b$, $\epsilon$, $\delta_{ik}$ & $u_{b,b+1}$, $\alpha-2\chi\delta$, the identity matrix & \mbox{\cref{app:gauss}} & \mbox{p.~\pageref{nt:chi}} \\
+$D_b$ & derivative along the rotation of the bond $(b,b+1)$ & \mbox{\cref{app:gauss}} & \mbox{p.~\pageref{nt:Db}} \\
+$P_\tau$ & heat semigroup of the random walk after time $\tau$ & \mbox{\cref{app:gauss}} & \mbox{p.~\pageref{nt:Ptau}} \\
+$\bar V$, $\bar q$ & period averages of the coherence and of $q$ & \mbox{\cref{app:gauss}} & \mbox{p.~\pageref{nt:Vbar}} \\
+\end{longtable}}
+\end{document}
